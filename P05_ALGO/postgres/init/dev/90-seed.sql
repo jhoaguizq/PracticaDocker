@@ -1,10 +1,10 @@
 -- =====================================================
--- INSERTAR GENEROS
+-- INSERT GENEROS
 -- =====================================================
 
 INSERT INTO public.generos (
-    nombre,
-    descripcion
+    name,
+    description
 )
 VALUES
     ('Accion', 'Videojuegos de accion'),
@@ -13,27 +13,27 @@ VALUES
     ('Deportes', 'Videojuegos deportivos'),
     ('Estrategia', 'Videojuegos de estrategia')
 
-ON CONFLICT (nombre) DO NOTHING;
+ON CONFLICT (name) DO NOTHING;
 
 
 -- =====================================================
--- INSERTAR VIDEOJUEGOS
+-- INSERT VIDEOJUEGOS
 -- =====================================================
 
 INSERT INTO public.videojuegos (
-    nombre,
-    descripcion,
-    fecha_lanzamiento,
-    precio,
-    id_genero
+    name,
+    description,
+    launch_date,
+    price,
+    genre_id
 )
 
 SELECT
-    datos.nombre,
-    datos.descripcion,
-    datos.fecha_lanzamiento,
-    datos.precio,
-    generos.id_genero
+    data.name,
+    data.description,
+    data.launch_date,
+    data.price,
+    generos.id
 
 FROM (
     VALUES
@@ -66,19 +66,19 @@ FROM (
             'Aventura'
         )
 
-) AS datos (
-    nombre,
-    descripcion,
-    fecha_lanzamiento,
-    precio,
-    nombre_genero
+) AS data (
+    name,
+    description,
+    launch_date,
+    price,
+    genre_name
 )
 
 INNER JOIN public.generos AS generos
-    ON generos.nombre = datos.nombre_genero
+    ON generos.name = data.genre_name
 
 WHERE NOT EXISTS (
     SELECT 1
-    FROM public.videojuegos AS existentes
-    WHERE existentes.nombre = datos.nombre
+    FROM public.videojuegos AS existing
+    WHERE existing.name = data.name
 );
